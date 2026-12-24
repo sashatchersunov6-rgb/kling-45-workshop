@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ru"><head><meta name="description" content="Воркшоп Александра Логвиненко. Сравнение Kling 4.5 Preview и HappyWan на одинаковых русских промптах."><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Воркшоп · Kling 4.5 Preview и HappyWan · Александр Логвиненко</title>
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2)}@font-face{font-family:Inter;src:url(inter-medium.woff2);font-weight:500 900}
+@font-face{font-family:Unbounded;src:url(unbounded.woff2)}@font-face{font-family:Unbounded;src:url(unbounded-medium.woff2);font-weight:500 900}
+*{box-sizing:border-box}html{--red:#ff2000;--paper:#f8f7f7;--dim:#b9b9ba;--g:clamp(22px,4.4vw,86px);background:#181818;color:var(--paper);font:clamp(15px,1.18vw,22px)/1.5 Inter,Arial,sans-serif;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none;color-scheme:dark}body,h1,h2,h3,p{margin:0}body{overflow-x:hidden}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input{font:inherit}button{border:none;background:none;padding:0}button,a,.btn{touch-action:manipulation;transition:background .2s,color .2s,opacity .2s}button:disabled{opacity:.35;cursor:default}:focus-visible{outline:2px solid white;outline-offset:3px}svg{width:1.28em;height:1.28em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}header,footer,.row,.btn,nav,.tools,.playtools,.cardbar{display:flex;align-items:center;gap:1em}header,footer{position:fixed;z-index:5;left:0;right:0;padding:0 var(--g);font-size:clamp(14px,1.1vw,19px)}header{height:84px;top:0;background:linear-gradient(#181818 76%,transparent)}.home header{background:linear-gradient(#0009,transparent)}header img{display:block;width:clamp(128px,12vw,205px)}.logo{margin-right:1.1em}.btn{background:#333;border-radius:16px;justify-content:center;line-height:1.2;font-size:.95em;font-weight:500;min-height:48px;padding:.9em 1.25em;gap:.7em}.red{background:var(--red);color:white}.btn:hover:not(:disabled){background:#494949}.red:hover:not(:disabled){background:#e11c00}.icon{padding:0;width:46px;min-height:46px;background:#ffffff13;backdrop-filter:blur(15px);border-radius:14px}.spacer{flex:1}nav{gap:2em;margin-left:1em}nav a{color:#d1d1d1}nav a:hover,nav a.active{color:#fff;text-decoration:underline;text-underline-offset:.55em;text-decoration-color:var(--red)}.date{color:#d4d4d4;font-size:.9em}
+footer{bottom:0;height:76px;background:linear-gradient(transparent,#181818 26%)}.home footer{background:linear-gradient(transparent,#0b0b0bc9)}.dots{display:flex;gap:6px;max-width:320px;width:27vw}.dots a{width:100%;height:28px;display:grid;align-items:center}.dots a:before{content:'';height:3px;background:#ffffff38;border-radius:4px}.dots .active:before{background:var(--red)}.counter{font-variant-numeric:tabular-nums;font-size:.94em;white-space:nowrap}.counter span{color:#c6c6c6}.tools{gap:8px}
+section{position:relative;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:96px var(--g) 90px;isolation:isolate}section>article{width:min(100%,1680px);margin:auto}h1,h2,h3,.num{font-family:Unbounded,Arial,sans-serif;font-weight:400;line-height:1.18;letter-spacing:-.012em;text-wrap:balance}h1{font-size:clamp(72px,8.75vw,168px);font-weight:500;line-height:1.1;letter-spacing:-.012em}h2{font-size:clamp(32px,3.8vw,74px);margin-bottom:.45em}h3{font-size:clamp(19px,1.63vw,34px);line-height:1.3}.eyebrow{display:flex;gap:.78em;align-items:center;font-size:.85em;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.2em}.eyebrow:before{content:'';height:1.18em;width:3px;background:var(--red);border-radius:2px}.lead{font-size:clamp(17px,1.48vw,30px);color:#dadada;max-width:56em;line-height:1.46;text-wrap:pretty}#intro{overflow:hidden;background:#101010}#intro:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101010 0%,#101010 26%,#101010db 38%,transparent 69%),linear-gradient(0deg,#0009,transparent 30%)}.still{position:absolute;height:106%;width:92%;object-fit:cover;left:25%;top:-4%;z-index:-2}.introText{margin:auto}#intro .lead{max-width:26em;margin:1.1em 0 1.85em;font-size:clamp(19px,1.75vw,32px)}.action{min-height:58px;padding-inline:1.5em;gap:1.5em}.watch{display:flex;align-items:center;gap:.65em;font-weight:500}.watch svg{width:2.6em;height:2.6em;stroke-width:1}.watch:hover{opacity:.8}.introText .row{gap:1.8em}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:1.7em 0 1em}.card{background:#232323;border-radius:20px;padding:clamp(22px,2.4vw,54px);overflow:hidden}.card p{color:#c8c8c8;margin-top:.7em;text-wrap:pretty}.accent{color:var(--red)}.time{display:flex;align-items:baseline;gap:.32em;font-size:clamp(60px,7vw,144px);line-height:1.1;margin:.15em 0 .28em;letter-spacing:-.025em}.time span{color:#a6a6a6;font-size:.58em}.track{height:8px;background:#444;border-radius:6px;margin:1.4em 0 1.1em;overflow:hidden}.track div{width:66.6667%;height:100%;background:#c9c9c9}.track.hot div{width:100%;background:var(--red)}.note{color:var(--dim);font-size:.91em;line-height:1.5}.link{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8f8f8f}.link:hover{color:white;text-decoration-color:var(--red)}.spec{margin:1.45em 0;border-radius:20px;background:#232323;padding:0 1.65em}.spec>div{display:grid;grid-template-columns:.73fr 1fr 1fr;gap:3vw;padding:1.15em 0;align-items:center}.spec>div+div{border-top:1px solid #414141}.spec>div>*:first-child{color:var(--dim);font-size:.93em}.spec h3{font-size:1.18em}.spec>div:first-child{padding-block:1.45em}.spec strong{font-weight:500}.split{display:flex;gap:2em;align-items:center;justify-content:space-between}.split .btn{flex:none}
+.lab h2{font-size:clamp(28px,3.1vw,66px);margin-bottom:.36em}.lab .eyebrow{margin-bottom:.72em}.lab .lead{font-size:1.09em;max-width:65em}.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:1.2em 0 .7em}.clip{background:#232323;border-radius:16px;overflow:hidden}.clip video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101010;max-height:40svh;cursor:pointer}.cardbar{justify-content:space-between;padding:.75em 1.1em;gap:.4em}.cardbar strong{font-weight:500}.cardbar button{font-size:.83em;color:#d6d6d6}.cardbar button:hover{color:white}.cardbar svg{vertical-align:middle}.playtools{gap:1em}.playtools input{flex:1;min-width:40px;accent-color:var(--red);cursor:pointer}.playtools .btn{min-height:44px;border-radius:13px}.timer{font-size:.88em;font-variant-numeric:tabular-nums;white-space:nowrap}.status{margin-top:.7em}.lab .split{gap:1em}.lab .link{font-size:.88em;white-space:nowrap}.price{font-size:clamp(36px,4.2vw,86px);margin:.35em 0}.last .card p{font-size:.97em}.last .row{margin-top:1.6em}.last .accent{display:inline-block;font-size:.9em}.last .card{border:1px solid transparent}.last .card:last-child{border-color:#666}
+dialog{background:#242424;color:var(--paper);border:none;max-width:min(660px,92vw);width:100%;border-radius:22px;padding:1.5em}dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}dialog .row{justify-content:space-between;margin-bottom:1em}dialog p{margin-bottom:1em;color:#ddd}dialog a{display:flex;gap:1em;padding:.95em 0;border-top:1px solid #444;align-items:center}dialog a:hover{color:#ff735d}dialog a span{color:#aaa;font-size:.9em}dialog.movie{width:min(96vw,calc(1920px + 2.4em));max-width:96vw;max-height:96svh;padding:1.2em}dialog video{display:block;width:100%;max-height:min(1080px,calc(96svh - 4em - 52px));object-fit:contain;border-radius:14px;background:#111}dialog .note{margin:.8em 0 0}.mobileOnly{display:none}
+@media(min-width:801px) and (max-height:780px){section{padding-block:76px 70px}header{height:69px}footer{height:64px}.lab .clips{margin:.75em 0}.clip video{max-height:37svh}.lab .eyebrow{margin-bottom:.45em}.cardbar{padding:.55em 1em}.cards{margin-top:1em}.card{padding:1.45em}.status{margin-top:.45em}.spec>div{padding:.8em 0}}
+@media(max-width:1050px){nav{gap:1em;margin-left:.3em}.date{display:none}.cardbar{font-size:.92em}.btn{border-radius:13px}}
+@media(max-width:800px){html{scroll-snap-type:y proximity;--g:5.2vw}header{height:69px;gap:10px}footer{height:64px;gap:10px}nav,.date,.hideSmall{display:none}.mobileOnly{display:inline}.logo{margin-right:auto}header .spacer{display:none}.icon,header .btn{min-height:41px;border-radius:13px}.icon{width:41px}.dots{width:36vw}section{padding-block:85px 82px}h1{font-size:clamp(52px,12.4vw,94px)}h2{font-size:clamp(28px,6.6vw,52px)}#intro:before{background:linear-gradient(0deg,#101010 0%,#101010 27%,#101010d9 44%,transparent 74%)}.still{inset:0;width:100%;height:63%;object-position:55% center}#intro article{margin:auto 0 2vh}#intro .lead{font-size:18px;max-width:25em;margin:1em 0 1.5em}.introText .row{gap:1.2em}.action{min-height:49px;gap:.6em;padding-inline:1.1em}.watch{font-size:.92em}.watch svg{width:2.1em;height:2.1em}.cards{grid-template-columns:1fr;gap:12px;margin:1em 0}.time{font-size:50px}.card{padding:20px}.track{margin:1em 0}.spec{padding:0 1em}.spec>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em 1.2em;padding:.82em 0;font-size:.94em}.spec>div>*:first-child{grid-column:span 2;font-size:.88em}.spec>div:first-child{padding:1em 0}.spec h3{font-size:1em}.spec>div:first-child span{display:none}.split{flex-wrap:wrap;gap:.8em}.lab .split{gap:.65em}.lab .lead{font-size:1em}.playtools{gap:10px;flex-wrap:wrap}.playtools .btn{padding:.75em 1em;min-height:40px;font-size:.85em}.lab .timer{font-size:.8em}.last .row{gap:.85em}.lab .clips{gap:10px;margin-top:1em}.cardbar{flex-wrap:wrap;padding:.65em}.clip video{max-height:none}.lab .eyebrow{font-size:.75em}.lab .status{font-size:.85em}.last .card p{font-size:.92em}.introText .note{margin-top:1.3em;font-size:.8em}.playtools input{flex-basis:65px}}
+@media(max-width:550px){.clips{grid-template-columns:1fr}.clip video{height:auto;max-height:23svh}.cardbar{padding:.55em .9em}.cardbar strong{font-size:.98em}.lab .playtools input{flex-basis:100%;order:4}.playtools .timer{margin-right:auto}.lab h2{font-size:25px}.lab .lead{font-size:.96em}.lab .split{flex-wrap:nowrap}.lab .link{font-size:.8em}.btn.action{font-size:.9em}.watch{font-size:.86em}.introText .row{gap:1em}.last .row{flex-wrap:wrap}.dots{width:33vw}.eyebrow{font-size:.77em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:550px){.lab .playtools{gap:6px;justify-content:space-between}.lab .playtools .btn{font-size:.77em;padding:.6em .72em;white-space:nowrap}.lab .playtools .timer{font-size:.72em}.lab .cardbar{padding:.4em .8em}.lab .clip video{max-height:20svh}.lab .status{font-size:.8em}.lab .clips{margin:.65em 0}.lab .lead{font-size:.9em}.lab .eyebrow{margin-bottom:.35em}.lab{padding-block:74px 68px}header{background:#181818}.home header{background:linear-gradient(#000c,transparent)}.cardbar strong{font-size:.9em}.introText .row{flex-wrap:wrap}}
+@media(min-width:801px){#update .time{height:clamp(67px,7.85vw,164px);margin:2vh 0;align-items:center}}
+.ref{display:block;margin-top:1.15em;font-size:.92em}.clip .listen{color:white;display:inline-flex;align-items:center;gap:.45em;background:#414141;border-radius:10px;padding:.45em .7em}.listen[aria-pressed=true]{background:var(--red)}.clip .cardbar{padding:.52em .84em;justify-content:flex-start}.cardbar strong{margin-right:auto}.grader{display:grid;grid-template-columns:1fr 7em 7em;align-items:center;gap:.65em;font-size:.88em;margin:1.2em 0}.grader select{font:inherit;width:100%;padding:.55em .2em;background:#333;color:#fff;border:1px solid #555;border-radius:7px}.grader b{font-weight:500}.status{max-width:90em}.lab .eyebrow{margin-bottom:0}.lab .split{margin-bottom:.55em}.lab .eyebrow+button{margin-left:auto}.lab .clip video{max-height:36svh}.lab .lead{font-size:1.04em}.lab button:disabled{cursor:default}.lab .listen:disabled{opacity:.55}.note b{color:#fff}.lab .hint{color:#ddd;margin-top:.5em}.lab .status{font-size:.82em}.spec b{white-space:nowrap}dialog{max-height:85svh;overscroll-behavior:contain}.both{white-space:nowrap}.lab .clips{margin-top:.95em}.last .cards{margin-top:1.1em}.lab .split button{font-size:.9em}.lab .speed{min-width:4em}
+@media(max-width:800px){.grader{grid-template-columns:1fr 5.5em 5.5em;font-size:.8em}.lab .clip video{max-height:19svh}.lab .split{gap:.7em}.lab .split button{font-size:.8em}.lab .cardbar{font-size:.85em}.lab .status{font-size:.78em}.lab .hint{font-size:.8em}.lab .eyebrow{font-size:.7em;letter-spacing:0}.lab .lead{font-size:.94em}.lab .playtools .btn{font-size:.8em;min-height:36px}.lab .cardbar strong{font-size:1em}.lab .cardbar .zoom{font-size:.93em}.grader select{font-size:12px}.last .row{flex-wrap:wrap}}
+
+.lab .status{font-size:.94em;color:#e3e3e3;line-height:1.35}.lab .hint{font-size:.86em}.lab .clip video{max-height:35svh;cursor:zoom-in}.lab .cardbar strong{font-family:Unbounded;font-weight:400;font-size:.95em}.grader span:nth-child(3n+2),.grader span:nth-child(3n),.grader b:nth-child(3n+2),.grader b:nth-child(3n){text-align:center}.grader span{padding-block:.25em}.grader{grid-template-columns:1fr 6em 6em}.last .cards h3{line-height:1.38}.last .cards p{line-height:1.48}
+@media(max-width:800px){.lab .status{font-size:.83em}.lab .cardbar strong{font-size:.85em}.lab .clip video{max-height:19svh}.grader{grid-template-columns:1fr 5em 5em}.last .card{padding:1.15em}}
+@media(max-width:800px) and (min-width:551px){.lab .clips{grid-template-columns:1fr}.lab .clip video{max-height:23svh}}
+
+.lab .clip video{cursor:pointer;max-height:34svh}
+
+.lab .clip .cardbar{padding:.68em .95em .48em;gap:.85em}
+.lab .clip .cardbar button{font-size:.84em}
+.solo{display:flex;align-items:center;padding:0 .9em .85em;gap:.72em}
+.solo .btn{min-height:40px;padding:.65em 1em;border-radius:12px;font-size:.86em;gap:.45em}
+.solo .toggle{min-width:11em}
+.solo .speed{min-width:3.6em;padding:.6em}
+.solo .timer{font-size:.8em;color:#d9d9d9}
+.solo input{flex:1;min-width:28px;width:100%;margin:0;cursor:pointer;accent-color:var(--red)}
+.solo .toggle svg{width:1.04em;height:1.04em}
+.lab .cardbar .mute{color:#ddd}
+.lab .cardbar .mute[aria-pressed=true]{color:#ff997f}
+@media(max-width:1050px){.solo{gap:.5em;padding:0 .72em .7em}.solo .btn{min-height:36px;font-size:.8em}.solo .timer{font-size:.73em}.lab .clip .cardbar{padding:.62em .8em;gap:.75em}}
+@media(max-width:800px){.lab .clip video{max-height:20svh}.lab .split{gap:.68em}.lab .clip .cardbar strong{font-size:.88em}.lab .clip .cardbar button{font-size:.88em}.lab .clip .cardbar{padding:.45em .75em}.lab .status{font-size:.8em}.solo .toggle{min-width:10.4em;padding:.55em .6em}.solo .btn{min-height:33px}.lab .speed{min-width:3em}.solo{padding:0 .63em .6em}.lab .eyebrow{white-space:nowrap}.lab .split button{font-size:.75em}}
+@media(max-width:550px){.lab .clip video{max-height:17.5svh}}
+@media(max-width:365px){.solo{flex-wrap:wrap}.solo input{order:4;flex-basis:100%}.solo .timer{margin-left:auto}.lab .split{gap:.55em}.lab .clip .cardbar{font-size:.77em}}
+
+#intro{background:radial-gradient(ellipse 42% 60% at 75% 46%,#3b3736 0%,#201e1e 54%,#101010 100%)}
+#intro:before{background:radial-gradient(ellipse 30% 23% at 77% 73%,#e2280017,transparent),radial-gradient(ellipse 22% 4% at 74% 88%,#0007,transparent)}
+#intro .still{width:min(54vw,88svh,1060px);height:auto;inset:50% auto auto min(74vw,calc(50vw + 455px));transform:translate(-50%,-50%);object-fit:contain;z-index:-1}
+#intro .lead{margin:1em 0;max-width:24.6em}
+.byline{margin:0 0 2em;font-size:1.12em;font-weight:500;display:flex;align-items:baseline;gap:.55em}
+.byline span{color:#aaa;font-weight:400}
+.identity{display:flex;align-items:baseline;gap:.72em;margin-right:auto}
+.identity strong{margin:0}
+.cost{white-space:nowrap;font-size:.93em;font-weight:500;color:#e7e7e7;font-variant-numeric:tabular-nums}
+.cost:before{content:"";display:inline-block;width:5px;height:5px;background:var(--red);margin:0 .72em .18em 0;border-radius:100%}
+@media(max-width:1050px){
+.identity{flex-direction:column;gap:.16em;line-height:1.25}
+.cost:before{display:none}
+.cost{font-size:.9em;color:#d4d4d4}
+.lab .clip .cardbar{gap:.65em;flex-wrap:nowrap}
+.lab .clip .cardbar button{white-space:nowrap}
+}
+@media(max-width:800px){
+#intro{background:radial-gradient(ellipse 65% 32% at 52% 28%,#373231,#101010)}
+#intro:before{background:none}
+#intro .still{position:relative;inset:auto;transform:none;width:100%;height:0;flex:1 1 0;min-height:145px;max-height:49svh;object-position:center}
+#intro article{margin:0 auto}
+#intro{padding-block:70px 82px}
+#intro .lead{margin:.85em 0;max-width:31em;font-size:clamp(16px,2.7vw,20px)}
+#intro .eyebrow{font-size:clamp(10px,2.66vw,14px);letter-spacing:.055em;margin-bottom:.9em}
+.byline{font-size:1.04em;margin-bottom:1.4em}
+.lab .clip .cardbar{font-size:.92em}
+}
+@media(max-width:550px){
+.lab .clip video{max-height:16.5svh}
+.lab .clip .cardbar{font-size:.88em}
+.lab .clip .cardbar strong{font-size:.85em}
+.lab .clip .cardbar button{font-size:.87em}
+.lab .clip .cardbar .cost{font-size:.92em}
+}
+@media(max-width:370px){
+.lab .clip .cardbar{font-size:.77em}
+#intro .eyebrow{font-size:9px}
+}
+
+.lab .identity{display:block;line-height:1.35}
+.modelLine{display:flex;align-items:baseline;gap:.7em}
+.quality{font-size:.84em;color:#bebebe;margin-top:.18em;white-space:nowrap;word-spacing:.06em}
+.quality b{color:#f5f5f5;font-weight:500}
+.same{display:flex;flex-wrap:wrap;gap:.2em 1em;color:#eee;font-size:.94em;line-height:1.45;align-items:baseline}
+.lab .same .prompt{font-size:1em;font-weight:500;color:#fff;text-decoration-color:var(--red)}
+.lab .same .prompt:hover{color:#ff826c}
+.lab .hint,.lab .status{margin-top:.4em}
+.lab .clip .cardbar{padding-block:.52em}
+@media(min-width:801px) and (max-height:780px){
+.lab{padding-block:74px 68px}
+.lab .clip video{max-height:32svh}
+.lab .clips{margin:.65em 0}
+.lab .solo{padding-bottom:.65em}
+.lab .clip .cardbar{padding-block:.38em}
+}
+@media(max-width:1050px){
+.modelLine{gap:.52em}
+.lab .cost:before{display:inline-block;margin-right:.52em}
+.lab .clip .cardbar{display:grid;grid-template-columns:1fr auto auto;gap:.25em .9em}
+.lab .identity{display:contents}
+.modelLine{grid-column:1/-1;grid-row:1}
+.quality{grid-column:1;grid-row:2;margin-top:0;width:max-content}
+.lab .mute{grid-area:2/2}
+.lab .zoom{grid-area:2/3}
+.same{font-size:.9em}
+}
+@media(max-width:800px){
+.lab .clip .cardbar{gap:.18em .65em}
+.same{display:block;font-size:.85em}
+.lab .prompt{white-space:nowrap;margin-left:.32em}
+.lab .clip .quality{font-size:.87em;word-spacing:normal}
+.lab .cardbar .modelLine strong{font-size:1em}
+.lab .hint,.lab .status{line-height:1.35}
+}
+@media(max-width:550px){
+.lab .clip .cardbar{padding-block:.37em}
+.lab .clip .cardbar strong{font-size:.94em}
+.lab .clip .cardbar .quality{font-size:.84em}
+.lab .clips{margin:.55em 0}
+}
+@media(max-width:365px){
+.lab .clip .cardbar{gap:.12em .4em}
+.lab .clip .cardbar .quality{font-size:.81em}
+.lab .clip .cardbar button{font-size:.8em}
+}
+.opening h2,#score h2{font-size:clamp(31px,3.35vw,62px);letter-spacing:-.02em}
+.opening .eyebrow,#score .eyebrow{margin-bottom:1em}
+.spot{display:grid;grid-template-columns:1.55fr 1fr;gap:3.6vw;align-items:center;margin-top:2em}
+.reel{display:block;width:100%;position:relative;background:#0e0e0e;overflow:hidden;border-radius:18px;isolation:isolate}
+.reel img{display:block;width:100%;aspect-ratio:1888/1072;object-fit:contain;max-height:49svh}
+.reelPlay,.duration{position:absolute;background:var(--red);color:white;display:grid;place-items:center}
+.reelPlay{top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:clamp(44px,4.6vw,78px);aspect-ratio:1;transition:background .22s}
+.reelPlay svg{width:49%;height:49%}
+.reel:hover .reelPlay{background:#d21b00}
+.duration{right:.85em;bottom:.85em;border-radius:7px;padding:.2em .6em;background:#000b;font-size:.85em;font-variant-numeric:tabular-nums}
+.talk{display:grid;gap:1.42em}
+.talk .preface{font-size:1.18em;line-height:1.42;text-wrap:pretty}
+.talk>div{border-top:1px solid #444;padding-top:1.25em}
+.talk p,.duet p,.bridge{text-wrap:pretty}
+.opening h3{font-size:clamp(17px,1.43vw,29px);line-height:1.34}
+.opening h3+p,.demoNote{color:#c9c9c9;margin-top:.5em;line-height:1.46}
+.demoNote{font-size:.87em;margin-top:.85em}
+.duet{display:grid;grid-template-columns:1fr 1fr;gap:1.4em;margin-top:1.22em}
+.duet .reel img{max-height:33svh}
+.duet h3{margin-top:.73em}
+.duet p{font-size:.96em}
+.bridge{margin-top:1.32em;border-left:3px solid var(--red);padding-left:1em;color:#eaeaea}
+.opening .lead,#score .lead{font-size:1.1em;max-width:68em}
+#marks{margin:1.5em 0 1.1em;background:#222;border-radius:20px;padding:0 1.5em}
+#marks [role=row]{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:1.35em;padding:1em 0;align-items:center}
+#marks [role=row]+[role=row]{border-top:1px solid #414141}
+#marks [role=columnheader],#marks [role=rowheader]{font-weight:500;line-height:1.3}
+#marks [role=columnheader]{font-family:Unbounded;font-size:.95em}
+#marks button{display:flex;align-items:center;text-align:left;gap:1em;width:100%}
+#marks button:hover b{color:#ff735d}
+#marks b{font:500 1.22em Unbounded;white-space:nowrap;letter-spacing:-.02em}
+#marks small{display:block;font-size:.9em;color:#ccc;line-height:1.35;text-wrap:balance}
+#marks .markPlay{color:#fff;border-radius:50%;display:grid;place-items:center;background:#444;flex:none;width:2em;height:2em}
+#marks button:hover .markPlay{background:var(--red)}
+#marks svg{width:1.1em;height:1.1em}
+#marks .sum b{font-size:1.52em}
+#marks .sum{background:linear-gradient(90deg,transparent,#ffffff04);color:#fff}
+@media(min-width:801px) and (max-height:790px){
+.opening .eyebrow,#score .eyebrow{margin-bottom:.55em}
+.duet{margin-top:.8em}.duet .reel img{max-height:30svh}
+.bridge{margin-top:.9em}.duet h3{margin-top:.6em}.duet p{font-size:.93em}
+.spot{margin-top:1.25em}.talk{gap:1em}.talk>div{padding-top:.95em}
+#marks [role=row]{padding:.82em 0}
+}
+@media(max-width:1050px){
+nav{gap:1em;margin-left:0}.spot{grid-template-columns:1.15fr 1fr;gap:2.2vw}
+#marks button{gap:.65em}#marks b{font-size:1.1em}
+}
+@media(max-width:800px){
+.opening h2,#score h2{font-size:clamp(24px,5.6vw,39px);line-height:1.24}
+.spot,.duet{grid-template-columns:1fr;gap:1.15em;margin-top:1em}
+.opening .eyebrow,#score .eyebrow{font-size:.71em}
+.talk .preface,.opening .lead,#score .lead{font-size:1em}
+.talk{gap:.82em}.talk>div{padding-top:.8em}
+.opening h3{font-size:1.09em}
+.opening h3+p,.bridge{font-size:.93em;margin-top:.45em}
+.duet h3{margin-top:.72em}.bridge{margin-top:1.25em}
+.opening .reel img{max-height:32svh}.demoNote{font-size:.78em}
+#marks{padding:0 .8em;border-radius:14px}
+#marks [role=row]{gap:.6em;padding:.84em 0;grid-template-columns:.86fr 1fr 1fr}
+#marks [role=columnheader]{font-size:.7em}
+#marks [role=rowheader]{font-size:.82em}
+#marks button{display:grid;grid-template-columns:auto 1fr;gap:.32em}
+#marks small{grid-column:1/-1;font-size:.77em}
+#marks .markPlay{width:1.42em;height:1.42em}#marks svg{width:.9em;height:.9em}
+#marks b,#marks .sum b{font-size:.88em}
+}
+.demoNote{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.6em}
+.demoNote .link{color:#fff;text-decoration-color:var(--red)}
+#content .tip b{color:#fff;display:block;margin-bottom:.24em}
+@media(max-width:550px){.demoNote{font-size:.76em}.opening .eyebrow{letter-spacing:.045em}}
+
+
+
+
+
+
+@media(min-width:801px) and (max-height:785px){#update .talk{gap:.85em}#update .talk>div{padding-top:.8em}#update .spot{margin-top:1.05em}}
+
+@media(max-width:550px){#update .spot{gap:.8em}#update .talk{gap:.7em}#update .talk>div{padding-top:.62em}#update .demoNote{margin-top:.55em}}
+</style></head>
+<body class="home">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z" fill="currentColor"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+</defs></svg>
+<header><a class="logo" href="#intro"><img loading="lazy" src="demiand.svg" alt="DEMIAND"></a>
+<button id="menu" class="btn red"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Слайды</button>
+<nav><a href="#update">Что нового</a><a href="#demos">Демо</a><a href="#speech">Мои тесты</a><a href="#score">Баллы</a><a href="#result">Итоги</a></nav>
+<div class="spacer"></div></header>
+<main>
+<section id="intro" data-name="Kling 4.5 Preview"><img alt="" class="still" src="camera.png"><article class="introText">
+<div class="eyebrow">Воркшоп · Видеогенерация в Magnific</div><h1>Kling 4.5</h1>
+<p class="lead">Покажу, что изменилось в&nbsp;Kling 4.5 Preview и&nbsp;как Kling и&nbsp;HappyWan справились с&nbsp;тремя промптами на&nbsp;русском.</p>
+<p class="byline"><span>Автор</span> Александр Логвиненко</p>
+<div class="row"><a class="btn red action" href="#update">Начать показ <svg><use href="#arrow"/></svg></a>
+</div>
+</article></section>
+
+<section id="update" class="opening" data-name="Kling 4.5 Preview за 45 секунд"><article>
+<div class="eyebrow">Kling 4.5 Preview · Что изменилось</div>
+<h2>От офиса до полёта за&nbsp;45&nbsp;секунд</h2>
+<div class="spot">
+<div class="feature">
+<button class="reel" data-reel="20" data-title="Пицца и бумажный дракон" aria-label="Смотреть видео «Пицца и бумажный дракон»"><img loading="lazy" src="dragon.jpg" alt=""><span class="reelPlay"><svg><use href="#play"/></svg></span><span class="duration">0:45</span></button>
+<div class="demoNote"><span>Демо Kling 4.5 Preview</span><button class="link" id="settings">Как задать сцену</button></div>
+</div>
+<div class="talk">
+<p class="preface">Начну с&nbsp;истории про пиццу и&nbsp;бумажного дракона. Посмотрите, как коробка связывает начало и&nbsp;финал ролика.</p>
+<div><h3>С 30 до 45 секунд</h3><p>В Kling 4.0 за одну генерацию можно было получить до 30 секунд. В&nbsp;4.5 Preview я могу задать от&nbsp;3 до&nbsp;45 секунд с&nbsp;шагом в&nbsp;секунду.</p></div>
+</div></div></article></section>
+<section id="demos" class="opening" data-name="Движение и реакция героев"><article>
+<div class="eyebrow">Демо Kling 4.5 Preview</div>
+<h2>Движение камеры и&nbsp;мимика</h2>
+<p class="lead">В 4.5 Preview улучшили плавность движения камеры и&nbsp;проработали мимику героев. Я выбрал две сцены, где эти детали легко рассмотреть.</p>
+<div class="duet">
+<div><button class="reel" data-reel="1" data-title="Цепная реакция" aria-label="Смотреть видео «Цепная реакция»"><img loading="lazy" src="domino.jpg" alt=""><span class="reelPlay"><svg><use href="#play"/></svg></span><span class="duration">0:20</span></button><h3>Как падает домино</h3><p>Камера отъезжает, и&nbsp;из костяшек складывается надпись. Я слежу за&nbsp;поворотами цепочки. Везде ли одна костяшка толкает следующую?</p></div>
+<div><button class="reel" data-reel="16" data-title="На ночной улице" aria-label="Смотреть видео «На ночной улице»"><img loading="lazy" src="street.jpg" alt=""><span class="reelPlay"><svg><use href="#play"/></svg></span><span class="duration">0:25</span></button><h3>Вспышка в небе</h3><p>Сначала двое спорят посреди улицы. Обратите внимание, как меняются их взгляды и&nbsp;жесты после вспышки в&nbsp;небе.</p></div>
+</div>
+<p class="bridge">В 4.5 Preview появился русский язык для диалогов. Дальше я проверю на&nbsp;своих примерах, как Kling и&nbsp;HappyWan справляются с&nbsp;речью и&nbsp;движением.</p>
+</article></section>
+<div id="labs"></div>
+<section id="score" data-name="Разбор трёх тестов"><article>
+<div class="eyebrow">Мои тесты · Magnific</div><h2>Где потерялись баллы?</h2>
+<p class="lead">Для каждой сцены я задал пять условий. За&nbsp;каждое выполненное условие дал один балл. Нажмите на&nbsp;оценку за&nbsp;сцену, чтобы увидеть нужный момент.</p>
+<div id="marks" role="table" aria-label="Выполнение условий русского промпта"></div>
+<p class="note">Здесь я оцениваю точность выполнения промпта. Естественность речи и&nbsp;движений разбираю отдельно.</p>
+</article></section>
+<section id="result" class="last" data-name="Выводы по русским промптам"><article>
+<div class="eyebrow">Итоги · три русских промпта</div><h2>Какой дубль я бы выбрал?</h2>
+<p class="lead">Обе модели выполнили 13 из 15 условий. Для сцены со&nbsp;сковородой я бы взял Kling, для разговора в&nbsp;кадре&nbsp;— HappyWan. Нарезку огурца я бы переснял.</p>
+<div class="cards"><div class="card"><h3>Kling 4.5 Preview</h3><p>Перец взлетает один раз и&nbsp;возвращается в&nbsp;сковороду. Видно и&nbsp;кисть, и&nbsp;траекторию полосок. При нарезке обе руки в&nbsp;кадре, но, судя по&nbsp;хвату, нож в&nbsp;левой руке вместо правой.</p></div>
+<div class="card"><h3>HappyWan</h3><p>Героиня произнесла фразу дословно и&nbsp;вступила ближе к&nbsp;заданной полусекунде. При нарезке кисть с&nbsp;ножом почти не&nbsp;видна. За&nbsp;три сцены я сэкономил 750&nbsp;кредитов по&nbsp;сравнению с&nbsp;Kling.</p></div></div>
+<p class="note">В моих трёх тестах обе модели поняли основные действия на русском. Я проверил по одному дублю. По ним нельзя установить, связаны ли ошибки с языком запроса.</p>
+
+<div class="row"><button id="method" class="btn red">Методика теста <svg><use href="#arrow"/></svg></button><a class="btn" href="#intro">В начало</a></div>
+</article></section></main>
+<footer><span class="counter"><b>01</b> <span>/ 08</span></span><div class="dots"></div><div class="spacer"></div><div class="tools"><button id="prev" class="btn icon" aria-label="Предыдущий слайд"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button id="next" class="btn icon" aria-label="Следующий слайд"><svg><use href="#arrow"/></svg></button></div></footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row"><h3 id="modalTitle"></h3><button class="btn icon" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div><div id="content"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], prompts=["Реалистичное видео, 5 секунд, формат 16:9. Один непрерывный план. Камера неподвижна. Взрослая женщина на кухне смотрит прямо в камеру. Лицо крупным планом, губы хорошо видны. Мягкий дневной свет. В начале она полсекунды молчит. Затем естественным разговорным голосом один раз произносит по-русски ровно эту фразу: «Папа, попробуй перец. По-моему, в самый раз!» Между предложениями делает короткую паузу. В конце смыкает губы. Речь отчётливая, движения губ совпадают со звуком. Без других голосов, музыки, субтитров и надписей.","Реалистичное видео, 5 секунд, формат 16:9. Один непрерывный план в обычном темпе. Камера неподвижна, ракурс немного сверху и сбоку. Крупным планом видны обе руки взрослого повара, деревянная доска, один огурец и один стальной кухонный нож. Повар придерживает огурец левой рукой, подогнув кончики пальцев. В правой руке он держит нож. Тремя отдельными движениями вниз он отрезает ровно три круглых ломтика огурца и останавливается. Все три кружка остаются на доске и видны по отдельности. Руки и лезвие всё время в кадре. Мягкий дневной свет. Слышен только стук ножа по доске. Без речи, музыки и надписей.","Реалистичное видео, 5 секунд, формат 16:9. Один непрерывный план в обычном темпе. Камера неподвижна, вид сбоку. Взрослый повар держит за ручку чёрную сковороду с полосками красного и жёлтого сладкого перца. Одним быстрым движением вперёд и вверх он подбрасывает перец. Полоски взлетают выше края сковороды, описывают дугу и падают обратно в ту же сковороду. Последнюю секунду повар держит её неподвижно. В кадре всё время видны рука, вся сковорода и весь путь перца. Тёплый свет на кухне. Слышно только тихое шипение. Без замедления, речи, музыки и надписей."];
+const criteria=[["Лицо анфас, губы видны","В начале около полусекунды тишины","Фраза сказана дословно и один раз","Есть пауза между предложениями","В конце губы сомкнуты"],["Обе руки и нож остаются в кадре","Нож в правой руке, огурец в левой","Ровно три движения ножа вниз","Остаются три отдельных кружка","После третьего среза повар остановился"],["Вид сбоку, рука и сковорода в кадре","Видны красные и жёлтые полоски","Ровно один подброс выше края","Перец падает в ту же сковороду","Последнюю секунду сковорода неподвижна"]];
+const scenes=[["speech","Русский липсинк","«Папа, попробуй перец. По-моему, в самый раз!»","Я проверяю слова, произношение и смыкание губ на «п», «б», «м»."],["knife","Нарезка огурца","Три среза крупным планом. На доске должны остаться три отдельных кружка.","Я слежу за пальцами и лезвием. Каждый кружок должен отделиться в момент среза."],["pan","Овощи в движении","Повар подбрасывает овощи один раз и ловит их той же сковородой.","Я проверяю траектории, исчезновение кусочков и хват руки. В конце сковорода должна замереть."]];
+const models=['Kling 4.5 Preview','HappyWan'];
+const costs={"speech-kling": 1650, "speech-happywan": 1400, "knife-kling": 1650, "knife-happywan": 1400, "pan-kling": 1650, "pan-happywan": 1400};
+const labs=[];
+const icon=t=>'<svg><use href="#'+t+'"/></svg>';
+const modal=$('#modal'), box=$('#content');
+function popup(title,body,movie=false){
+labs.forEach(l=>l.pause()); modal.classList.toggle('movie',movie); $('#modalTitle').textContent=title;box.innerHTML=body;modal.showModal()
+}
+modal.querySelector('button').onclick=()=>modal.close();
+modal.onclose=()=>box.replaceChildren();modal.onclick=e=>{if(e.target===modal)modal.close()};
+
+$('#method').onclick=()=>popup('Методика теста','<p>Для каждой сцены я отправил обеим моделям один и тот же русский промпт в Magnific. Взял первый дубль каждой модели с исходным звуком, без референсов, монтажа и коррекции губ.</p>' +
+'<p>Обе модели создали ролики по 5 секунд в формате 16:9 с разрешением 1080p. В презентацию встроены оригиналы с исходным звуком без перекодирования. Под каждым видео указана стоимость исходного дубля.</p>' +
+'<p>В каждой сцене я проверяю пять условий. За каждое выполненное условие даю один балл. Для начала речи допускаю отклонение на 0,2 секунды в обе стороны. В сцене со сковородой допускаю лёгкое движение кисти в последнюю секунду без нового взмаха.</p>' +
+'<p>Произношение, синхронность губ и физику движения оцениваю отдельно от баллов за выполнение промпта.</p>');
+const review=[{"scores": [[1, 0, 1, 1, 1], [1, 1, 1, 1, 1]], "short": "Обе произнесли фразу дословно. Первое слово у Kling слышно примерно на 0,94 с, у HappyWan на 0,69 с.", "notes": ["Около 0,5 с героиня уже приоткрывает рот, но «Папа» звучит с 0,94 с. На повторном «п» видно смыкание губ. После «перец» пауза примерно с 2,3 до 3,0 с. Спокойная дикция, к концу губы сомкнуты.", "«Папа» звучит примерно с 0,69 с. После обращения длиннее пауза, слышны вдох и птицы. На «п» губы смыкаются, в районе 3,4 с артикуляция снова совпадает с началом второй фразы. Концовка произнесена быстрее."]}, {"scores": [[1, 0, 1, 1, 1], [0, 1, 1, 1, 1]], "short": "По три среза у обеих. Kling показал обе кисти, но поменял руки местами. У HappyWan рука с ножом почти за кадром.", "notes": ["Стук ножа слышен около 0,64, 2,33 и 4,05 с. На 4,7 с видны три кружка, один ребром. По положению большого пальца огурец удерживает правая рука, хотя я просил левую. Это оценка по ракурсу.", "Три удара около 0,9, 2,3 и 3,6 с. К 4,4 с на доске три кружка, нож остановился. По ракурсу огурец в левой руке. Кисть с ножом обрезана слева, видна лишь часть пальцев."]}, {"scores": [[1, 1, 1, 1, 1], [1, 1, 0, 1, 1]], "short": "У Kling один подброс с пиком около 2,8 с. У HappyWan два пика, около 1,0 и 2,8 с. Посмотрите на верхний край кадра.", "notes": ["Полоски разлетаются по отдельности. В 2,8 с верхние кусочки проходят у светильника, затем падают обратно. В конце рука слегка выравнивает сковороду. Кроме шипения слышны взмах и металлический стук.", "Повар дважды подбросил перец. В районе 1,0 с верхушка первой порции вышла за край кадра. Кусочки движутся плотной группой. После второго броска сковорода замирает. Звук напоминает плеск."]}];
+const resources=[["speech-kling.mp4", "speech-happywan.mp4"], ["knife-kling.mp4", "knife-happywan.mp4"], ["pan-kling.mp4", "pan-happywan.mp4"]];
+const posters=[["speech-kling.jpg", "speech-happywan.jpg"], ["knife-kling.jpg", "knife-happywan.jpg"], ["pan-kling.jpg", "pan-happywan.jpg"]];
+scenes.forEach(([id,title,copy,hint],index)=>{
+const s=document.createElement('section');s.id=id;s.className='lab';s.dataset.name=title;$('#labs').append(s);
+s.innerHTML='<article><div class="split"><div class="eyebrow">Мой тест 0'+(index+1)+' / 03</div><button class="link grade">Разбор</button></div><h2>'+title+'</h2><p class="lead">'+copy+'</p><div class="clips">'+models.map((m,i)=>'<div class="clip" role="group" aria-label="'+m+'"><video playsinline preload="metadata" tabindex="0" role="button"></video><div class="cardbar"><div class="identity"><div class="modelLine"><strong>'+m+'</strong><span class="cost">'+costs[id+(i===0?'-kling':'-happywan')].toLocaleString('ru-RU')+'&nbsp;кредитов</span></div><div class="quality"><b>1080p</b> · Full HD</div></div><button class="mute" aria-pressed="false">Звук вкл.</button><button class="zoom">Увеличить ↗</button></div><div class="solo"><button class="btn red toggle"></button><input type="range" min="0" max="5" step="0.01" value="0" aria-label="Перемотка · '+m+'"><span class="timer"></span><button class="btn speed" title="Изменить скорость">1×</button></div></div>').join('')+'</div><div class="same"><span>Обе модели получили один и тот же русский промпт.</span> <button class="link prompt">Показать промпт</button></div><p class="note hint">'+hint+'</p><p class="note status" aria-live="polite"></p></article>';
+const q=t=>s.querySelector(t),vs=[...s.querySelectorAll('video')],status=q('.status');
+let last=0;
+function pause(){vs.forEach(v=>v.pause())}
+vs.forEach((v,n)=>{
+ const item=v.closest('.clip'), get=t=>item.querySelector(t);
+ const play=get('.toggle'),slider=get('input'),timer=get('.timer'),speed=get('.speed'),mute=get('.mute');
+ const fmt=t=>t.toFixed(1).replace('.',',');
+ function display(){
+  const length=Number.isFinite(v.duration)?v.duration:5;
+  slider.max=length;slider.value=v.currentTime;
+  timer.textContent=fmt(v.currentTime)+' / '+fmt(length)+' с';
+ }
+ function label(){
+  const idle=v.paused||v.ended;
+  const word=v.ended?'Повторить':!idle?'Пауза':v.currentTime>0?'Продолжить':'Воспроизвести';
+  play.innerHTML=(idle?icon('play'):'<svg viewBox="0 0 16 16" style="stroke-width:3"><path d="M5 3v10M11 3v10"/></svg>')+word;
+  v.setAttribute('aria-label',word+' · '+models[n]);
+ }
+ function toggle(){
+  last=n;
+  if(!v.paused&&!v.ended){v.pause();return}
+  labs.forEach(l=>l.pause());
+  if(v.ended||v.currentTime>=v.duration-.01)v.currentTime=0;
+  v.play().catch(e=>{if(e.name!=='AbortError')status.textContent='Не удалось воспроизвести видео. Откройте презентацию в браузере.'});
+ }
+ v.addEventListener('play',()=>{last=n;label()});
+ for(const event of ['pause','ended','seeked'])v.addEventListener(event,()=>{display();label()});
+ v.onloadedmetadata=v.ontimeupdate=display;
+ v.onerror=()=>{status.textContent='Не удалось прочитать файл видео.'};
+ v.poster=posters[index][n];v.src=resources[index][n];
+ play.onclick=v.onclick=toggle;
+ v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+ slider.oninput=()=>{last=n;v.currentTime=Number(slider.value);display()};
+ speed.onclick=()=>{v.playbackRate=v.playbackRate===1?0.5:1;speed.textContent=v.playbackRate===1?'1×':'0,5×'};
+ mute.onclick=()=>{v.muted=!v.muted;mute.setAttribute('aria-pressed',String(v.muted));mute.textContent=v.muted?'Звук выкл.':'Звук вкл.'};
+ get('.zoom').onclick=()=>{
+  last=n;popup(models[n]+' · '+title,'<video playsinline controls></video>',true);
+  const big=box.querySelector('video');big.src=v.src;big.currentTime=v.ended?0:v.currentTime;big.playbackRate=v.playbackRate;big.muted=v.muted;
+  modal.addEventListener('close',()=>{big.pause();v.currentTime=big.ended?0:big.currentTime;display();label()},{once:true});
+  big.play().catch(()=>{});
+ };
+ display();label()
+});
+status.innerHTML='<b>В этом дубле</b> · '+review[index].short;
+q('.prompt').onclick=()=>popup('Один промпт для обеих моделей','<p>'+prompts[index]+'</p><p class="note">Передан в Magnific без ручного перевода и подгонки под модель.</p>');
+q('.grade').onclick=()=>{
+ const r=review[index];
+ let rows=criteria[index].map((c,i)=>'<span>'+c+'</span>'+r.scores.map(a=>'<span>'+(a[i]?'Да':'Нет')+'</span>').join('')).join('');
+ popup(title,'<div class="grader"><b>Условие</b><b>Kling 4.5</b><b>HappyWan</b>'+rows+'<b>Выполнено</b>'+r.scores.map(a=>'<b>'+a.filter(Boolean).length+' из 5</b>').join('')+'</div>'+r.notes.map((note,n)=>'<p><b>'+models[n]+'</b><br>'+note+'</p>').join('')+'<p class="note">По одному дублю. Баллы показывают только выполнение пяти условий. Качество звука и физику оцениваю отдельно.</p>');
+};
+labs.push({pause,s,play:{click:()=>vs[last].click()}});
+});
+const reels=new Map();
+function showFilm(title,url,start=0){
+ popup(title,'<video playsinline controls></video>',true);
+ const v=box.querySelector('video');
+ v.muted=false;v.src=url;v.currentTime=start;
+ v.play().catch(()=>{});
+ modal.addEventListener('close',()=>v.pause(),{once:true});
+}
+const parts={"20": ["dragon-1.bin", "dragon-2.bin", "dragon-3.bin"], "1": ["domino.mp4"], "16": ["street-1.bin", "street-2.bin", "street-3.bin"]};
+$$('.reel').forEach(button=>button.onclick=async()=>{
+ const id=button.dataset.reel,title=button.dataset.title,urls=parts[id];
+ if(urls.length===1)return showFilm(title,urls[0]);
+ if(reels.has(id))return showFilm(title,reels.get(id));
+ popup(title,'<p class="loading" role="status">Загружаю видео…</p><video playsinline controls hidden></video>',true);
+ const v=box.querySelector('video'),msg=box.querySelector('.loading'),controller=new AbortController();
+ v.style.display='none';
+ modal.addEventListener('close',()=>{controller.abort();v.pause()},{once:true});
+ try {
+  let total=0;
+  const buffers=await Promise.all(urls.map(async path=>{
+   const resp=await fetch(path,{signal:controller.signal});
+   if(!resp.ok)throw Error('HTTP '+resp.status);
+   const bytes=await resp.arrayBuffer();total+=bytes.byteLength;
+   msg.textContent='Загружаю видео… '+Math.round(total/1e6)+' МБ';
+   return bytes
+  }));
+  if(controller.signal.aborted||!v.isConnected)return;
+  const src=URL.createObjectURL(new Blob(buffers,{type:'video/mp4'}));
+  reels.set(id,src);v.src=src;v.hidden=false;v.style.display='block';msg.remove();v.play().catch(()=>{});
+ } catch(e){if(!controller.signal.aborted)msg.textContent='Не удалось загрузить видео. Проверьте соединение и откройте ролик ещё раз.'}
+});
+const cues=[[[.17,'Первое слово в 0,94 с'],[.17,'Первое слово в 0,69 с']],[[.25,'Нож в другой руке'],[.25,'Кисть почти за кадром']],[[1.65,'Один подброс'],[.1,'Два подброса']]];
+const totals=[0,0];
+$('#marks').innerHTML='<div role="row"><span role="columnheader">Сцена</span>'+models.map(m=>'<span role="columnheader">'+m+'</span>').join('')+'</div>'+
+scenes.map(([id,name],i)=>'<div role="row"><div role="rowheader">'+['Липсинк','Нарезка','Подброс'][i]+'</div>'+models.map((model,j)=>{
+ const points=review[i].scores[j].filter(Boolean).length;
+ totals[j]+=points;
+ return '<div role="cell"><button data-i="'+i+'" data-j="'+j+'" aria-label="Посмотреть фрагмент · '+model+' · '+name+' · '+points+' из 5"><span class="markPlay">'+icon('play')+'</span><b>'+points+'/5</b><small>'+cues[i][j][1]+'</small></button></div>'
+}).join('')+'</div>').join('')+'<div role="row" class="sum"><span role="rowheader">Всего</span>'+totals.map(n=>'<b role="cell">'+n+' из 15</b>').join('')+'</div>';
+$$('#marks button').forEach(b=>b.onclick=()=>{
+ const {i,j}=b.dataset;
+ showFilm(models[j]+' · '+scenes[i][1],resources[i][j],cues[i][j][0])
+});
+$('#settings').onclick=()=>popup('Как я бы задал сцену','<p class="tip"><b>1. Зафиксировать начало и финал</b>Для ролика про пиццу я бы начал с открытой коробки и закончил тем же ракурсом.</p><p class="tip"><b>2. Расписать движение</b>Сначала я укажу, что делает герой, затем опишу путь камеры. В 4.5 Preview можно задать слежение за объектом, облёт или пролёт через пространство.</p><p class="tip"><b>3. Проверить черновик</b>В режиме Draft я бы проверил композицию в 480p и только потом запустил финальную генерацию в 1080p. Для сравнения с HappyWan я сразу выбрал 1080p и взял первые дубли.</p>');
+
+const slides=$$('section'),num=n=>String(n+1).padStart(2,'0');let current=0;
+$('.dots').innerHTML=slides.map((s,i)=>'<a href="#'+s.id+'" aria-label="'+num(i)+' '+s.dataset.name+'"></a>').join('');
+$('#menu').onclick=()=>{popup('Слайды',slides.map((s,i)=>'<a href="#'+s.id+'"><span>'+num(i)+'</span>'+s.dataset.name+'</a>').join(''));box.querySelectorAll('a').forEach(a=>a.onclick=()=>modal.close())};
+function go(n){if(slides[n]){location.hash=slides[n].id;slides[n].scrollIntoView()}}
+$('#prev').onclick=()=>go(current-1);$('#next').onclick=()=>go(current+1);
+function render(){let center=innerHeight/2;let n=slides.findIndex(s=>{let r=s.getBoundingClientRect();return r.top<=center&&r.bottom>center});if(n<0)return;
+ if(current!==n){if(modal.open&&modal.classList.contains("movie"))modal.close();labs.forEach(l=>l.pause());current=n}
+ document.body.classList.toggle('home',n===0);$('.counter b').textContent=num(n);$('#prev').disabled=n===0;$('#next').disabled=n===slides.length-1;
+ $$('.dots a').forEach((a,i)=>a.classList.toggle('active',i===n));$$('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(slides[n].classList.contains("lab")?"speech":slides[n].id)));
+}
+addEventListener('scroll',render,{passive:true});addEventListener('resize',render);render();
+document.addEventListener('keydown',e=>{if(modal.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,video,select'))return;
+ const dest={ArrowRight:current+1,ArrowLeft:current-1,PageDown:current+1,PageUp:current-1,Home:0,End:slides.length-1};
+ if(e.key in dest){e.preventDefault();go(dest[e.key])}
+ if(e.key===' '&&!e.target.matches('button,a')){e.preventDefault();let lab=labs.find(l=>l.s===slides[current]);if(lab)lab.play.click();else if(slides[current].querySelector(".reel"))slides[current].querySelector(".reel").click();else go(current+1)}
+});
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden)labs.forEach(l=>l.pause())});
+</script>
+</body></html>
